@@ -7,7 +7,7 @@
   <title>For Gungun — With All My Love ❤️</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     /* ==========================================================================
@@ -935,6 +935,23 @@
     }
     .invite-rules span strong { color: var(--champagne-bright); }
 
+    /* Standout romantic date headline */
+    .date-ask-title {
+      font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(2.45rem, 6.8vw, 4.15rem);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin: 4px 0 12px;
+      background: linear-gradient(135deg, #fff9f2 0%, #ffdfad 42%, #ff9eb5 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: var(--champagne-bright);
+      filter: drop-shadow(0 6px 24px rgba(214, 69, 108, 0.45));
+    }
+
     /* Right column interactive planner */
     .date-planner-col { text-align: left; }
     .answer-row { display: flex; gap: 11px; justify-content: flex-start; flex-wrap: wrap; margin: 12px 0 10px; }
@@ -1855,7 +1872,7 @@
           <!-- Right: Interactive Planner -->
           <div class="date-planner-col" id="datePlanner">
             <div class="eyebrow">♥ One Quiet Question</div>
-            <p class="script-hero" style="font-size:clamp(2.4rem,6vw,3.5rem);">Will you go on a date with me?</p>
+            <h2 class="date-ask-title">Will you go out on a date with me?</h2>
             <p class="lead" style="margin-bottom:8px;">You choose the <em>place</em>, the <em>date</em>, and the mood — I’ll bring the flowers, the smiles, and the whole plan. ♥</p>
 
             <div class="answer-row">
