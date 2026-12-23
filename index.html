@@ -1029,6 +1029,63 @@
       box-shadow: 0 6px 18px rgba(245, 206, 141, 0.28);
     }
 
+    /* Cute extras on Date Page */
+    .invite-status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 999px;
+      background: rgba(243, 155, 177, 0.16);
+      border: 1px solid rgba(243, 155, 177, 0.36);
+      color: var(--champagne-bright);
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 12px;
+      transition: all 0.3s var(--ease-spring);
+    }
+    .invite-status-pill.is-yes {
+      background: linear-gradient(135deg, rgba(242, 123, 155, 0.45), rgba(168, 30, 66, 0.55));
+      border-color: var(--champagne-bright);
+      box-shadow: 0 0 22px rgba(243, 155, 177, 0.42);
+    }
+    .invite-photo-trio {
+      position: relative; width: 186px; height: 110px; margin: 0 auto 12px;
+    }
+    .invite-photo-trio img {
+      position: absolute; width: 78px; height: 78px; border-radius: 50%;
+      object-fit: cover; border: 2.5px solid var(--champagne-bright);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48);
+    }
+    .invite-photo-trio img:nth-child(1) { left: 2px; top: 18px; transform: rotate(-6deg); object-position: center 22%; }
+    .invite-photo-trio img:nth-child(2) { left: 50%; top: 4px; width: 88px; height: 88px; transform: translateX(-50%); z-index: 2; object-position: center 26%; }
+    .invite-photo-trio img:nth-child(3) { right: 2px; top: 18px; transform: rotate(6deg); object-position: center 32%; }
+    .invite-yes-perks {
+      margin-top: 12px; padding: 9px 12px; border-radius: 14px;
+      background: rgba(245, 206, 141, 0.08); border: 1px dashed rgba(245, 206, 141, 0.28);
+      font-family: var(--font-hand); font-size: 1.24rem; color: var(--champagne-bright);
+      min-height: 40px; display: flex; align-items: center; justify-content: center;
+    }
+    .invite-live-mood {
+      display: inline-block; padding: 3px 11px; border-radius: 999px;
+      background: rgba(214, 69, 108, 0.22); border: 1px solid rgba(243, 155, 177, 0.3);
+      color: var(--ivory); font-size: 0.74rem; font-weight: 600; margin-bottom: 12px;
+    }
+    #dateYesBtn { transition: transform 0.32s var(--ease-spring), box-shadow 0.3s; }
+    #dateMaybeBtn { transition: transform 0.28s var(--ease-spring), opacity 0.28s; }
+    .ticket-countdown {
+      margin: 12px 0 6px; padding: 9px 14px; border-radius: 12px;
+      background: rgba(168, 30, 66, 0.09); text-align: center;
+      font-size: 0.84rem; font-weight: 700; color: #8c1e3e;
+    }
+    .ticket-whisper {
+      text-align: center; font-family: var(--font-hand); font-size: 1.32rem;
+      color: #a81e42; margin: 10px 0 0;
+    }
+    .date-ticket-avatars {
+      display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px;
+    }
+    .date-ticket-avatars img {
+      width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+      border: 2px solid #d4964f;
+    }
+
     /* Vintage Perforated Keepsake Date Ticket */
     .date-ticket {
       display: none;
@@ -1776,26 +1833,30 @@
         <div class="date-shell" id="dateShell">
           <!-- Left: Live Candlelight Invitation Preview -->
           <div class="invite-preview">
-            <div class="invite-photo-duo">
-              <img data-photo="saree" alt="Gungun portrait" />
+            <span class="invite-status-pill" id="inviteStatusPill">● Waiting For Your Answer</span>
+            <div class="invite-photo-trio">
+              <img data-photo="saree" alt="Gungun golden portrait" />
+              <img data-photo="vintage" alt="Gungun retro portrait" />
               <img data-photo="diya" alt="Gungun diya glow" />
-              <span class="invite-heart-link" aria-hidden="true">♥</span>
+              <span class="invite-heart-link" style="top:84%;" aria-hidden="true">♥</span>
             </div>
             <div class="invite-meta-kicker">Reservation For Two</div>
             <h3 class="invite-live-place" id="livePreviewPlace">Cozy Café</h3>
             <p class="invite-live-when" id="livePreviewWhen">26 December · Golden Hour</p>
+            <div class="invite-live-mood" id="livePreviewMood">🌹 Extra Romantic</div>
             <div class="invite-rules">
               <span><strong>Dress code:</strong> Whatever makes you smile</span>
               <span><strong>Bill:</strong> Always on <span class="js-myname">Anuj</span></span>
               <span><strong>Rule #1:</strong> Brush before sleep after 🪥</span>
             </div>
+            <div class="invite-yes-perks" id="yesPerkLine">✓ Unlimited dessert rights included</div>
           </div>
 
           <!-- Right: Interactive Planner -->
           <div class="date-planner-col" id="datePlanner">
             <div class="eyebrow">♥ One Quiet Question</div>
             <p class="script-hero" style="font-size:clamp(2.4rem,6vw,3.5rem);">Will you go on a date with me?</p>
-            <p class="lead" style="margin-bottom:8px;">You choose the <em>place</em>, the <em>date</em>, and the mood — I’ll handle every single detail. ♥</p>
+            <p class="lead" style="margin-bottom:8px;">You choose the <em>place</em>, the <em>date</em>, and the mood — I’ll bring the flowers, the smiles, and the whole plan. ♥</p>
 
             <div class="answer-row">
               <button type="button" class="btn btn-love" id="dateYesBtn">Yes, let’s plan it! 💖</button>
@@ -1822,8 +1883,9 @@
               </div>
             </div>
 
-            <div class="date-step-label">03 · Pick the vibe</div>
+            <div class="date-step-label">03 · Pick the time & mood</div>
             <div class="time-pills" id="timePills"></div>
+            <div class="time-pills" id="moodPills" style="margin-top:9px;"></div>
 
             <label class="date-step-label" for="dateNoteInput">04 · Cravings or little wishes (optional)</label>
             <textarea id="dateNoteInput" class="date-textarea" placeholder="Write anything you’d love — dessert, quiet corner, car playlist…"></textarea>
@@ -1843,12 +1905,20 @@
           <div class="ticket-serial">PASS NO. 2512 · 2026</div>
           <h3>It’s a Date!</h3>
           <div class="ticket-sub">Hand-picked by <span class="js-name">Gungun</span></div>
+          <div class="date-ticket-avatars">
+            <img data-photo="saree" alt="Gungun" />
+            <span style="color:#a81e42;font-size:18px;">♥</span>
+            <img data-photo="diya" alt="Gungun" />
+          </div>
           <div class="ticket-row"><span>Place</span><strong id="tkPlace">—</strong></div>
           <div class="ticket-row"><span>Date</span><strong id="tkDate">—</strong></div>
           <div class="ticket-row"><span>Time / Vibe</span><strong id="tkTime">—</strong></div>
+          <div class="ticket-row"><span>Mood</span><strong id="tkMood">—</strong></div>
           <div class="ticket-row"><span>Wish / Note</span><strong id="tkNote">—</strong></div>
           <div class="ticket-row" style="border-bottom:0;"><span>With</span><strong><span class="js-myname">Anuj</span> ♥</strong></div>
-          <div class="btn-row" style="margin-top:18px;">
+          <div class="ticket-countdown" id="tkCountdown">Counting down to our date ♥</div>
+          <p class="ticket-whisper">Already smiling just picturing this. ♥</p>
+          <div class="btn-row" style="margin-top:14px;">
             <a class="btn btn-love btn-sm" id="waSendBtn" href="#" target="_blank" rel="noopener noreferrer">Send on WhatsApp 💬</a>
             <button type="button" class="btn btn-soft btn-sm" id="copyDateBtn" style="color:#381825;border-color:rgba(168,30,66,0.34);">Copy Ticket</button>
             <button type="button" class="btn-ghost" id="editDateBtn" style="color:#7e3d52;">Change plan</button>
@@ -2734,20 +2804,39 @@ ${this.psNote}`;
     $("#typeShowAllBtn").addEventListener("click", () => { clearTimeout(typeTimer); $("#typewriterText").textContent = CONFIG.message; $("#typewriterCursor").style.display = "none"; typeDone = true; });
     $("#typeReplayBtn").addEventListener("click", () => startTypewriter(true));
 
-    /* 12. INTERACTIVE DATE INVITATION (Live Preview + Quick Chips + Vintage Ticket) */
+    /* 12. INTERACTIVE DATE INVITATION (Cute Trio Preview + Moods + Ticket Countdown) */
     (function initDateInvite() {
-      const placeGrid = $("#placeGrid"), timePills = $("#timePills"), dateInput = $("#datePickerInput"),
-            customInput = $("#customPlaceInput"), noteInput = $("#dateNoteInput"),
-            livePlace = $("#livePreviewPlace"), liveWhen = $("#livePreviewWhen"), dateShell = $("#dateShell");
+      const placeGrid = $("#placeGrid"), timePills = $("#timePills"), moodPills = $("#moodPills"),
+            dateInput = $("#datePickerInput"), customInput = $("#customPlaceInput"), noteInput = $("#dateNoteInput"),
+            livePlace = $("#livePreviewPlace"), liveWhen = $("#livePreviewWhen"), liveMood = $("#livePreviewMood"),
+            statusPill = $("#inviteStatusPill"), yesBtn = $("#dateYesBtn"), maybeBtn = $("#dateMaybeBtn"),
+            perkLine = $("#yesPerkLine"), dateShell = $("#dateShell");
+
       let selectedPlace = CONFIG.datePlaces[0].label;
       let selectedTime = CONFIG.dateTimes[1];
+      const moods = ["🌹 Extra Romantic", "😂 Pure Laughs", "😌 Calm & Cozy", "✨ Surprise Me"];
+      let selectedMood = moods[0];
       let maybeIdx = 0;
+
       const timeIcons = { "Afternoon": "☀️", "Golden Hour": "🌅", "Dinner Time": "🕯", "Late Evening": "🌙" };
       const maybeReplies = [
-        "I promise: zero awkwardness, great food & your favourite music. ♥",
-        "Even a 30-minute coffee or quiet walk counts — completely your call.",
-        "I’ll even let you control the entire car playlist. Deal? 😊"
+        "Pretty please? I’ll bring your favourite dessert! 🍰🥺",
+        "Even a calm 30-minute coffee + Lata ji counts — your call. ♥",
+        "I’ll give you 100% control of the car playlist. Deal? 🎶",
+        "Okay, you’re making me blush… I’m keeping the seat warm anyway! 😊"
       ];
+      const perks = [
+        "✓ Unlimited dessert rights included",
+        "✓ Full control of the playlist",
+        "✓ Zero awkward silence, guaranteed",
+        "✓ Endless terrible jokes at no extra cost"
+      ];
+      let perkIdx = 0;
+      setInterval(() => {
+        if (!perkLine) return;
+        perkIdx = (perkIdx + 1) % perks.length;
+        perkLine.textContent = perks[perkIdx];
+      }, 3200);
 
       dateInput.value = "2026-12-26";
 
@@ -2756,9 +2845,20 @@ ${this.psNote}`;
         const dt = new Date(raw + "T12:00:00");
         return dt.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "long", year: "numeric" });
       }
+      function daysUntilText(raw) {
+        if (!raw) return "Counting down to our date ♥";
+        const target = new Date(raw + "T00:00:00");
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        const days = Math.round((target - today) / 86400000);
+        if (days === 0) return "✨ That’s TODAY — see you soon! ♥";
+        if (days === 1) return "✨ Just 1 sleep away! (Don’t forget to brush 🪥)";
+        if (days > 1) return `✨ Counting down: ${days} days to go! ♥`;
+        return "Anytime works — I’m always excited to see you ♥";
+      }
       function updateLivePreview() {
         livePlace.textContent = customInput.value.trim() || selectedPlace;
         liveWhen.textContent = `${formatNiceDate(dateInput.value)} · ${selectedTime}`;
+        if (liveMood) liveMood.textContent = selectedMood;
       }
 
       CONFIG.datePlaces.forEach((p, idx) => {
@@ -2806,12 +2906,36 @@ ${this.psNote}`;
         timePills.appendChild(b);
       });
 
-      $("#dateYesBtn").addEventListener("click", () => {
-        $("#dateReplyMsg").textContent = "Best answer ever! Pick your dream spot & day below. 💖";
-        FX.hearts(window.innerWidth / 2, window.innerHeight * 0.4, 80); playChime(698, 0.1);
+      moods.forEach((m, idx) => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "time-pill" + (idx === 0 ? " is-selected" : "");
+        b.textContent = m;
+        b.addEventListener("click", () => {
+          selectedMood = m;
+          $$(".time-pill", moodPills).forEach((el) => el.classList.toggle("is-selected", el === b));
+          updateLivePreview();
+          playChime(620, 0.04);
+        });
+        moodPills.appendChild(b);
       });
-      $("#dateMaybeBtn").addEventListener("click", () => {
-        $("#dateReplyMsg").textContent = maybeReplies[maybeIdx++ % maybeReplies.length];
+
+      yesBtn.addEventListener("click", () => {
+        $("#dateReplyMsg").textContent = "Best answer ever! Now design our dream date below. 💖";
+        statusPill.textContent = "♥ She Said Yes! ♥";
+        statusPill.classList.add("is-yes");
+        yesBtn.style.transform = "scale(1.06)";
+        maybeBtn.style.transform = "scale(0.92)";
+        maybeBtn.style.opacity = "0.7";
+        FX.hearts(window.innerWidth / 2, window.innerHeight * 0.4, 95);
+        playChime(698, 0.11);
+      });
+
+      maybeBtn.addEventListener("click", () => {
+        const n = maybeIdx++;
+        $("#dateReplyMsg").textContent = maybeReplies[n % maybeReplies.length];
+        const grow = Math.min(1.16, 1 + (n + 1) * 0.04);
+        const shrink = Math.max(0.84, 1 - (n + 1) * 0.04);
+        yesBtn.style.transform = `scale(${grow})`;
+        maybeBtn.style.transform = `scale(${shrink})`;
         playChime(490, 0.06);
       });
 
@@ -2819,8 +2943,10 @@ ${this.psNote}`;
         $("#tkPlace").textContent = plan.place;
         $("#tkDate").textContent = plan.dateText;
         $("#tkTime").textContent = plan.time;
+        $("#tkMood").textContent = plan.mood;
         $("#tkNote").textContent = plan.note || "Just good company ♥";
-        const msg = `Hey ${CONFIG.myName}! I picked our date plan:\n• Place: ${plan.place}\n• Date: ${plan.dateText}\n• Time: ${plan.time}\n• Note: ${plan.note || "Just us & good vibes"}\n— ${CONFIG.name} ♥`;
+        $("#tkCountdown").textContent = daysUntilText(plan.rawDate);
+        const msg = `Hey ${CONFIG.myName}! It’s a date! ♥\n• Place: ${plan.place}\n• Date: ${plan.dateText}\n• Time: ${plan.time}\n• Mood: ${plan.mood}\n• Note: ${plan.note || "Just us & good vibes"}\n— ${CONFIG.name} ♥`;
         const waBase = CONFIG.whatsappNumber ? `https://wa.me/${CONFIG.whatsappNumber}` : "https://wa.me/";
         $("#waSendBtn").href = `${waBase}?text=${encodeURIComponent(msg)}`;
         dateShell.style.display = "none";
@@ -2834,10 +2960,10 @@ ${this.psNote}`;
         const place = customInput.value.trim() || selectedPlace;
         const rawDate = dateInput.value;
         const dateText = formatNiceDate(rawDate);
-        const plan = { place, dateText, time: selectedTime, note: noteInput.value.trim(), rawDate };
+        const plan = { place, dateText, time: selectedTime, mood: selectedMood, note: noteInput.value.trim(), rawDate };
         try { localStorage.setItem("gungun_date_plan", JSON.stringify(plan)); } catch (_) {}
         showTicket(plan);
-        FX.hearts(window.innerWidth / 2, window.innerHeight * 0.4, 110);
+        FX.hearts(window.innerWidth / 2, window.innerHeight * 0.4, 120);
         FX.fireworks(6);
       });
 
@@ -2852,7 +2978,7 @@ ${this.psNote}`;
       updateLivePreview();
     })();
 
-    /* 14. FINAL PAGE — CUTE BABY BIRTHDAY VIDEO (NO AUDIO SLOT!) */
+    /* 13. FINAL PAGE — CUTE BABY BIRTHDAY VIDEO */
     (function initFinal() {
       const video = $("#babyBirthdayVideo");
       video.addEventListener("play", () => Music.pause());
